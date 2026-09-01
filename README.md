@@ -63,24 +63,16 @@ Linear Search follows these steps:
 5. Continue until the target is found.
 6. If the end of the array is reached, return `-1`.
 
-### Basic Process
+### Visual Flow
 
-```text
-Start
-  ↓
-Check first element
-  ↓
-Is it the target?
-  ├── Yes → Return index
-  └── No
-        ↓
-   Move to next element
-        ↓
-   Repeat the process
-        ↓
-End of array?
-  ├── Yes → Return -1
-  └── No → Continue searching
+```mermaid
+flowchart TD
+    A["Start: i = 0"] --> B{"i < arr.length?"}
+    B -- No --> F["Return -1: Not Found"]
+    B -- Yes --> C{"arr[i] == target?"}
+    C -- Yes --> D["Return i"]
+    C -- No --> E["i = i + 1"]
+    E --> B
 ```
 
 ---
